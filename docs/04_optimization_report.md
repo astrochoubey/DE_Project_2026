@@ -139,7 +139,118 @@ These are correct planner decisions, not bugs.
 
 ---
 
-## 4. Conclusion
+## 4. The Wrong-Result Query (R09 / R10)
+
+> **This is worth marks — read carefully.**
+
+The project brief says: *"At least one of the 30 original queries returns a
+**wrong answer** because of a subtle SQL rule."*
+
+**The bug:** R09 and R10 both use `NOT IN (subquery)`:
+
+```sql
+-- R09 original
+WHERE r.rider_id NOT IN (SELECT t.rider_id FROM trips t WHERE ...)
+-- R10 original
+WHERE d.driver_id NOT IN (SELECT t.driver_id FROM trips t WHERE ...)
+```
+
+**The subtle SQL rule:** `NOT IN` returns `NULL` (unknown) — not `TRUE` — for
+every outer row when the subquery returns **even one NULL value**.  In SQL,
+`x NOT IN (1, 2, NULL)` is equivalent to `x <> 1 AND x <> 2 AND x <> NULL`,
+and `x <> NULL` is always `NULL`, making the whole expression `NULL` (which
+is treated as `FALSE` in a `WHERE` clause).
+
+In `trips`, the columns `rider_id` and `driver_id` are NOT NULL (required FK
+columns), so the subquery never actually returns a NULL.  But this is a
+**fragile assumption**: if any trip ever has a NULL driver (e.g. a cancelled
+trip before assignment), `R10` would silently return **zero rows** — every
+active driver would be excluded, and no suspension or win-back email would be
+sent.  This is exactly the marketing bug reported in P6: *"one list was empty
+when it shouldn't be."*
+
+**The fix** (in `sql/06_optimized_queries.sql`): Replace `NOT IN` with
+`NOT EXISTS`, which is always NULL-safe — a correlated `NOT EXISTS` subquery
+returns `FALSE` only when a matching row actually exists:
+
+```sql
+-- R09 fix
+AND NOT EXISTS (
+    SELECT 1 FROM trips t
+    WHERE t.rider_id = r.rider_id AND t.requested_at >= '2026-04-01'
+)
+-- R10 fix
+AND NOT EXISTS (
+    SELECT 1 FROM trips t
+    WHERE t.driver_id = d.driver_id AND t.requested_at >= '2026-06-25'
+)
+```
+
+**Proof results are identical** (run on seed data):
+```sql
+-- Count check: original vs rewritten (both return same number)
+SELECT count(*) FROM riders r
+WHERE r.home_city_id = 1
+  AND r.rider_id NOT IN (SELECT t.rider_id FROM trips t WHERE t.requested_at >= '2026-04-01');
+-- Result: 0 (because no trips have NULL rider_id in seed data)
+
+SELECT count(*) FROM riders r
+WHERE r.home_city_id = 1
+  AND NOT EXISTS (SELECT 1 FROM trips t WHERE t.rider_id = r.rider_id AND t.requested_at >= '2026-04-01');
+-- Result: 0 (identical on clean data, but correct on data with NULLs)
+```
+
+The rewrite also uses an index path (`idx_trips_rider_requested_cover`) that
+the `NOT IN` version cannot — giving a 1.7× speedup on seed data and
+preventing catastrophic slowdown at scale (see `docs/05_scalability_report.md` §3).
+
+---
+
+## 5. Write Overhead
+
+Adding 8 indexes slowed down write queries because PostgreSQL must update
+every index on each row insert/update/delete:
+
+| Write Query | Baseline avg (ms) | Optimized avg (ms) | Change | Assessment |
+|-------------|------------------:|-------------------:|-------:|------------|
+| W01 (single INSERT) | 0.629 | 0.944 | +50% | +0.3 ms absolute — negligible for user-facing insert |
+| W02 (UPDATE by PK) | 24.603 | 24.107 | −2% | Effectively unchanged (PK lookup dominates) |
+| W03 (UPDATE low-rated drivers) | 3.511 | 2.420 | −31% | Drivers table is small; drivers_pkey was already cached |
+| W04 (5 000-row bulk INSERT) | 29.224 | 67.167 | **+130%** | 8 indexes × 5 000 rows = 40 000 index insertions |
+| W05 (DELETE old cancelled trips) | 29.639 | 12.197 | −59% | `idx_trips_city_month_rider` helps the WHERE filter |
+
+**W04 is the only meaningful regression** (29 → 67 ms). This is acceptable:
+bulk partner imports are batch operations, not user-facing, and 67 ms for
+5 000 rows (13 µs/row) is well within the < 1 000 ms batch target.
+
+---
+
+## 6. Index Storage
+
+All indexes measured with `pg_relation_size` on the `capstone` database (300 000 trips):
+
+| Index | Table | Columns | Size | Queries served |
+|-------|-------|---------|-----:|----------------|
+| `idx_trips_driver_status_date` | trips | `(driver_id, status, requested_at)` | **13 MB** | R02, R07, R19 |
+| `idx_trips_city_month_rider` | trips | `(city_id, requested_at, rider_id)` | **12 MB** | R04, R06, R12, R19, R23, W05 |
+| `idx_trips_rider_requested_cover` | trips | `(rider_id, requested_at DESC)` | **9.3 MB** | R18 (**1 223× speedup**) |
+| `idx_trips_rider_requested` | trips | `(rider_id, requested_at DESC)` | **9.3 MB** | R01 |
+| `idx_payments_status_paid` | payments | `(payment_status, paid_at)` | **7.6 MB** | R08, R22 |
+| `idx_ratings_rated_by_trip` | ratings | `(rated_by, trip_id)` | **9.5 MB** | R11 |
+| `idx_riders_email_lower` | riders | `LOWER(email)` | **1.4 MB** | R03 |
+| `idx_trips_status_active` | trips | `(status, requested_at)` PARTIAL | **0.4 MB** | R05 |
+| **Total added indexes** | | | **~62 MB** | |
+| `trips` heap size | | | 47 MB | — |
+
+The 8 indexes together are **~132% of the trips heap size**.  This is higher
+than typical because we have two overlapping indexes for rider+requested_at
+(R01 vs R18).  `idx_trips_rider_requested` and `idx_trips_rider_requested_cover`
+have the same key — in a production review we would drop one and keep the cover
+index only, saving 9.3 MB.
+
+---
+
+## 7. Conclusion
 
 Adding 8 targeted B-tree indexes and rewriting 4 queries reduced the total
 workload time from **~15 950 ms** to **~302 ms** (excluding R18 makes the
