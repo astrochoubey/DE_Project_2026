@@ -1,0 +1,66 @@
+=== W02 run 1 ===
+Update on trips  (cost=205.13..213.15 rows=0 width=0) (actual time=34.667..34.668 rows=0.00 loops=1)
+  Buffers: shared hit=72 read=6425 dirtied=7
+  InitPlan 2
+    ->  Result  (cost=204.69..204.70 rows=1 width=8) (actual time=34.364..34.365 rows=1.00 loops=1)
+          Buffers: shared hit=16 read=6416
+          InitPlan 1
+            ->  Limit  (cost=0.43..204.69 rows=1 width=8) (actual time=34.362..34.362 rows=1.00 loops=1)
+                  Buffers: shared hit=16 read=6416
+                  ->  Index Scan using trips_pkey on trips trips_1  (cost=0.43..81707.17 rows=400 width=8) (actual time=34.361..34.362 rows=1.00 loops=1)
+                        Filter: ((status)::text = 'ONGOING'::text)
+                        Rows Removed by Filter: 299701
+                        Index Searches: 1
+                        Buffers: shared hit=16 read=6416
+  ->  Index Scan using trips_pkey on trips  (cost=0.43..8.45 rows=1 width=124) (actual time=34.389..34.389 rows=1.00 loops=1)
+        Index Cond: (trip_id = (InitPlan 2).col1)
+        Index Searches: 1
+        Buffers: shared hit=19 read=6417
+Planning:
+  Buffers: shared hit=226
+Planning Time: 0.585 ms
+Execution Time: 35.023 ms
+=== W02 run 2 ===
+Update on trips  (cost=205.13..213.15 rows=0 width=0) (actual time=26.251..26.251 rows=0.00 loops=1)
+  Buffers: shared hit=6498 read=1 dirtied=1
+  InitPlan 2
+    ->  Result  (cost=204.69..204.70 rows=1 width=8) (actual time=25.991..25.992 rows=1.00 loops=1)
+          Buffers: shared hit=6432
+          InitPlan 1
+            ->  Limit  (cost=0.43..204.69 rows=1 width=8) (actual time=25.989..25.989 rows=1.00 loops=1)
+                  Buffers: shared hit=6432
+                  ->  Index Scan using trips_pkey on trips trips_1  (cost=0.43..81707.17 rows=400 width=8) (actual time=25.988..25.988 rows=1.00 loops=1)
+                        Filter: ((status)::text = 'ONGOING'::text)
+                        Rows Removed by Filter: 299701
+                        Index Searches: 1
+                        Buffers: shared hit=6432
+  ->  Index Scan using trips_pkey on trips  (cost=0.43..8.45 rows=1 width=124) (actual time=26.009..26.009 rows=1.00 loops=1)
+        Index Cond: (trip_id = (InitPlan 2).col1)
+        Index Searches: 1
+        Buffers: shared hit=6438
+Planning:
+  Buffers: shared hit=226
+Planning Time: 0.352 ms
+Execution Time: 26.296 ms
+=== W02 run 3 ===
+Update on trips  (cost=205.13..213.15 rows=0 width=0) (actual time=27.049..27.049 rows=0.00 loops=1)
+  Buffers: shared hit=6498 read=1 dirtied=1
+  InitPlan 2
+    ->  Result  (cost=204.69..204.70 rows=1 width=8) (actual time=26.770..26.770 rows=1.00 loops=1)
+          Buffers: shared hit=6432
+          InitPlan 1
+            ->  Limit  (cost=0.43..204.69 rows=1 width=8) (actual time=26.768..26.768 rows=1.00 loops=1)
+                  Buffers: shared hit=6432
+                  ->  Index Scan using trips_pkey on trips trips_1  (cost=0.43..81707.17 rows=400 width=8) (actual time=26.767..26.767 rows=1.00 loops=1)
+                        Filter: ((status)::text = 'ONGOING'::text)
+                        Rows Removed by Filter: 299701
+                        Index Searches: 1
+                        Buffers: shared hit=6432
+  ->  Index Scan using trips_pkey on trips  (cost=0.43..8.45 rows=1 width=124) (actual time=26.789..26.789 rows=1.00 loops=1)
+        Index Cond: (trip_id = (InitPlan 2).col1)
+        Index Searches: 1
+        Buffers: shared hit=6438
+Planning:
+  Buffers: shared hit=226
+Planning Time: 0.372 ms
+Execution Time: 27.100 ms

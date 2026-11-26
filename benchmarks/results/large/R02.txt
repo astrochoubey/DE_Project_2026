@@ -1,0 +1,51 @@
+=== R02 run 1 ===
+GroupAggregate  (cost=20.31..1438.97 rows=1 width=44) (actual time=1.414..1.415 rows=1.00 loops=1)
+  Buffers: shared hit=107 read=274
+  ->  Bitmap Heap Scan on trips  (cost=20.31..1438.94 rows=2 width=10) (actual time=0.417..1.399 rows=7.00 loops=1)
+        Recheck Cond: ((driver_id = 217) AND ((status)::text = 'COMPLETED'::text))
+        Filter: ((date(requested_at) >= '2026-03-01'::date) AND (date(requested_at) <= '2026-03-31'::date))
+        Rows Removed by Filter: 368
+        Heap Blocks: exact=375
+        Buffers: shared hit=107 read=274
+        ->  Bitmap Index Scan on idx_trips_driver_status_date  (cost=0.00..20.31 rows=388 width=0) (actual time=0.052..0.052 rows=375.00 loops=1)
+              Index Cond: ((driver_id = 217) AND ((status)::text = 'COMPLETED'::text))
+              Index Searches: 1
+              Buffers: shared read=6
+Planning:
+  Buffers: shared hit=215 read=2
+Planning Time: 0.513 ms
+Execution Time: 1.444 ms
+=== R02 run 2 ===
+GroupAggregate  (cost=20.31..1438.97 rows=1 width=44) (actual time=0.892..0.892 rows=1.00 loops=1)
+  Buffers: shared hit=381
+  ->  Bitmap Heap Scan on trips  (cost=20.31..1438.94 rows=2 width=10) (actual time=0.168..0.884 rows=7.00 loops=1)
+        Recheck Cond: ((driver_id = 217) AND ((status)::text = 'COMPLETED'::text))
+        Filter: ((date(requested_at) >= '2026-03-01'::date) AND (date(requested_at) <= '2026-03-31'::date))
+        Rows Removed by Filter: 368
+        Heap Blocks: exact=375
+        Buffers: shared hit=381
+        ->  Bitmap Index Scan on idx_trips_driver_status_date  (cost=0.00..20.31 rows=388 width=0) (actual time=0.040..0.040 rows=375.00 loops=1)
+              Index Cond: ((driver_id = 217) AND ((status)::text = 'COMPLETED'::text))
+              Index Searches: 1
+              Buffers: shared hit=6
+Planning:
+  Buffers: shared hit=217
+Planning Time: 0.447 ms
+Execution Time: 0.919 ms
+=== R02 run 3 ===
+GroupAggregate  (cost=20.31..1438.97 rows=1 width=44) (actual time=0.774..0.775 rows=1.00 loops=1)
+  Buffers: shared hit=381
+  ->  Bitmap Heap Scan on trips  (cost=20.31..1438.94 rows=2 width=10) (actual time=0.200..0.764 rows=7.00 loops=1)
+        Recheck Cond: ((driver_id = 217) AND ((status)::text = 'COMPLETED'::text))
+        Filter: ((date(requested_at) >= '2026-03-01'::date) AND (date(requested_at) <= '2026-03-31'::date))
+        Rows Removed by Filter: 368
+        Heap Blocks: exact=375
+        Buffers: shared hit=381
+        ->  Bitmap Index Scan on idx_trips_driver_status_date  (cost=0.00..20.31 rows=388 width=0) (actual time=0.043..0.043 rows=375.00 loops=1)
+              Index Cond: ((driver_id = 217) AND ((status)::text = 'COMPLETED'::text))
+              Index Searches: 1
+              Buffers: shared hit=6
+Planning:
+  Buffers: shared hit=217
+Planning Time: 0.502 ms
+Execution Time: 0.805 ms

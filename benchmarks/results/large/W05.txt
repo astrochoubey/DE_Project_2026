@@ -1,0 +1,57 @@
+=== W05 run 1 ===
+Delete on trips  (cost=668.89..27175.46 rows=0 width=0) (actual time=3.108..3.108 rows=0.00 loops=1)
+  Buffers: shared hit=6682 read=426 dirtied=315
+  ->  Bitmap Heap Scan on trips  (cost=668.89..27175.46 rows=3212 width=6) (actual time=0.570..2.178 rows=3165.00 loops=1)
+        Recheck Cond: (requested_at < '2025-02-01 00:00:00+05:30'::timestamp with time zone)
+        Filter: ((status)::text ~~ 'CANCELLED%'::text)
+        Rows Removed by Filter: 13868
+        Heap Blocks: exact=318
+        Buffers: shared hit=32 read=426
+        ->  Bitmap Index Scan on idx_trips_city_month_rider  (cost=0.00..668.09 rows=18049 width=0) (actual time=0.521..0.521 rows=17033.00 loops=1)
+              Index Cond: (requested_at < '2025-02-01 00:00:00+05:30'::timestamp with time zone)
+              Index Searches: 11
+              Buffers: shared hit=20 read=120
+Planning:
+  Buffers: shared hit=186 read=4
+Planning Time: 0.744 ms
+Trigger for constraint payments_trip_id_fkey: time=5.044 calls=3165
+Trigger for constraint ratings_trip_id_fkey: time=4.453 calls=3165
+Execution Time: 12.798 ms
+=== W05 run 2 ===
+Delete on trips  (cost=668.89..27175.46 rows=0 width=0) (actual time=2.545..2.546 rows=0.00 loops=1)
+  Buffers: shared hit=6793
+  ->  Bitmap Heap Scan on trips  (cost=668.89..27175.46 rows=3212 width=6) (actual time=0.355..1.804 rows=3165.00 loops=1)
+        Recheck Cond: (requested_at < '2025-02-01 00:00:00+05:30'::timestamp with time zone)
+        Filter: ((status)::text ~~ 'CANCELLED%'::text)
+        Rows Removed by Filter: 13868
+        Heap Blocks: exact=318
+        Buffers: shared hit=458
+        ->  Bitmap Index Scan on idx_trips_city_month_rider  (cost=0.00..668.09 rows=18049 width=0) (actual time=0.334..0.334 rows=17033.00 loops=1)
+              Index Cond: (requested_at < '2025-02-01 00:00:00+05:30'::timestamp with time zone)
+              Index Searches: 11
+              Buffers: shared hit=140
+Planning:
+  Buffers: shared hit=190
+Planning Time: 0.302 ms
+Trigger for constraint payments_trip_id_fkey: time=4.657 calls=3165
+Trigger for constraint ratings_trip_id_fkey: time=4.320 calls=3165
+Execution Time: 11.703 ms
+=== W05 run 3 ===
+Delete on trips  (cost=668.89..27175.46 rows=0 width=0) (actual time=2.616..2.616 rows=0.00 loops=1)
+  Buffers: shared hit=6793
+  ->  Bitmap Heap Scan on trips  (cost=668.89..27175.46 rows=3212 width=6) (actual time=0.358..1.864 rows=3165.00 loops=1)
+        Recheck Cond: (requested_at < '2025-02-01 00:00:00+05:30'::timestamp with time zone)
+        Filter: ((status)::text ~~ 'CANCELLED%'::text)
+        Rows Removed by Filter: 13868
+        Heap Blocks: exact=318
+        Buffers: shared hit=458
+        ->  Bitmap Index Scan on idx_trips_city_month_rider  (cost=0.00..668.09 rows=18049 width=0) (actual time=0.337..0.338 rows=17033.00 loops=1)
+              Index Cond: (requested_at < '2025-02-01 00:00:00+05:30'::timestamp with time zone)
+              Index Searches: 11
+              Buffers: shared hit=140
+Planning:
+  Buffers: shared hit=190
+Planning Time: 0.332 ms
+Trigger for constraint payments_trip_id_fkey: time=4.582 calls=3165
+Trigger for constraint ratings_trip_id_fkey: time=4.456 calls=3165
+Execution Time: 11.841 ms

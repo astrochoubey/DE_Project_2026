@@ -1,0 +1,57 @@
+=== R23 run 1 ===
+GroupAggregate  (cost=18418.90..226308.21 rows=1296088 width=20) (actual time=58.999..441.766 rows=540.00 loops=1)
+  Group Key: city_id, (date_trunc('month'::text, requested_at))
+  Buffers: shared hit=812 read=9654, temp read=4206 written=4221
+  ->  Incremental Sort  (cost=18418.90..200386.45 rows=1296088 width=16) (actual time=58.648..390.603 rows=1299450.00 loops=1)
+        Sort Key: city_id, (date_trunc('month'::text, requested_at)), rider_id
+        Presorted Key: city_id
+        Full-sort Groups: 10  Sort Method: quicksort  Average Memory: 27kB  Peak Memory: 27kB
+        Pre-sorted Groups: 10  Sort Method: external merge  Average Disk: 6129kB  Peak Disk: 6136kB
+        Buffers: shared hit=812 read=9654, temp read=4206 written=4221
+        ->  Index Only Scan using idx_trips_city_month_rider on trips  (cost=0.43..51967.63 rows=1296088 width=16) (actual time=0.053..132.421 rows=1299450.00 loops=1)
+              Index Cond: (requested_at >= '2026-01-01 00:00:00+05:30'::timestamp with time zone)
+              Heap Fetches: 4836
+              Index Searches: 11
+              Buffers: shared hit=806 read=9654
+Planning:
+  Buffers: shared hit=217
+Planning Time: 0.419 ms
+Execution Time: 441.821 ms
+=== R23 run 2 ===
+GroupAggregate  (cost=18418.90..226308.21 rows=1296088 width=20) (actual time=98.447..478.953 rows=540.00 loops=1)
+  Group Key: city_id, (date_trunc('month'::text, requested_at))
+  Buffers: shared hit=5244 read=5222, temp read=4206 written=4221
+  ->  Incremental Sort  (cost=18418.90..200386.45 rows=1296088 width=16) (actual time=98.076..427.653 rows=1299450.00 loops=1)
+        Sort Key: city_id, (date_trunc('month'::text, requested_at)), rider_id
+        Presorted Key: city_id
+        Full-sort Groups: 10  Sort Method: quicksort  Average Memory: 27kB  Peak Memory: 27kB
+        Pre-sorted Groups: 10  Sort Method: external merge  Average Disk: 6129kB  Peak Disk: 6136kB
+        Buffers: shared hit=5244 read=5222, temp read=4206 written=4221
+        ->  Index Only Scan using idx_trips_city_month_rider on trips  (cost=0.43..51967.63 rows=1296088 width=16) (actual time=0.041..137.499 rows=1299450.00 loops=1)
+              Index Cond: (requested_at >= '2026-01-01 00:00:00+05:30'::timestamp with time zone)
+              Heap Fetches: 4836
+              Index Searches: 11
+              Buffers: shared hit=5238 read=5222
+Planning:
+  Buffers: shared hit=217
+Planning Time: 0.346 ms
+Execution Time: 479.000 ms
+=== R23 run 3 ===
+GroupAggregate  (cost=18418.90..226308.21 rows=1296088 width=20) (actual time=55.406..431.551 rows=540.00 loops=1)
+  Group Key: city_id, (date_trunc('month'::text, requested_at))
+  Buffers: shared hit=10466, temp read=4206 written=4221
+  ->  Incremental Sort  (cost=18418.90..200386.45 rows=1296088 width=16) (actual time=54.929..380.721 rows=1299450.00 loops=1)
+        Sort Key: city_id, (date_trunc('month'::text, requested_at)), rider_id
+        Presorted Key: city_id
+        Full-sort Groups: 10  Sort Method: quicksort  Average Memory: 27kB  Peak Memory: 27kB
+        Pre-sorted Groups: 10  Sort Method: external merge  Average Disk: 6129kB  Peak Disk: 6136kB
+        Buffers: shared hit=10466, temp read=4206 written=4221
+        ->  Index Only Scan using idx_trips_city_month_rider on trips  (cost=0.43..51967.63 rows=1296088 width=16) (actual time=0.037..118.302 rows=1299450.00 loops=1)
+              Index Cond: (requested_at >= '2026-01-01 00:00:00+05:30'::timestamp with time zone)
+              Heap Fetches: 4836
+              Index Searches: 11
+              Buffers: shared hit=10460
+Planning:
+  Buffers: shared hit=217
+Planning Time: 0.337 ms
+Execution Time: 431.594 ms

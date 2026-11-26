@@ -1,0 +1,30 @@
+=== R16 run 1 ===
+Limit  (cost=10396.48..10397.78 rows=25 width=45) (actual time=24.256..24.259 rows=25.00 loops=1)
+  Buffers: shared hit=4198 read=988
+  ->  Index Scan Backward using trips_pkey on trips  (cost=0.43..77957.80 rows=1499750 width=45) (actual time=0.026..20.855 rows=200025.00 loops=1)
+        Index Searches: 1
+        Buffers: shared hit=4198 read=988
+Planning:
+  Buffers: shared hit=197
+Planning Time: 0.304 ms
+Execution Time: 24.272 ms
+=== R16 run 2 ===
+Limit  (cost=10396.48..10397.78 rows=25 width=45) (actual time=22.835..22.838 rows=25.00 loops=1)
+  Buffers: shared hit=5186
+  ->  Index Scan Backward using trips_pkey on trips  (cost=0.43..77957.80 rows=1499750 width=45) (actual time=0.009..19.437 rows=200025.00 loops=1)
+        Index Searches: 1
+        Buffers: shared hit=5186
+Planning:
+  Buffers: shared hit=197
+Planning Time: 0.303 ms
+Execution Time: 22.851 ms
+=== R16 run 3 ===
+Limit  (cost=10396.48..10397.78 rows=25 width=45) (actual time=23.221..23.224 rows=25.00 loops=1)
+  Buffers: shared hit=5186
+  ->  Index Scan Backward using trips_pkey on trips  (cost=0.43..77957.80 rows=1499750 width=45) (actual time=0.010..19.755 rows=200025.00 loops=1)
+        Index Searches: 1
+        Buffers: shared hit=5186
+Planning:
+  Buffers: shared hit=197
+Planning Time: 0.297 ms
+Execution Time: 23.236 ms

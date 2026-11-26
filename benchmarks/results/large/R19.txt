@@ -1,0 +1,99 @@
+=== R19 run 1 ===
+Incremental Sort  (cost=12962.12..13121.61 rows=3000 width=36) (actual time=15.884..15.901 rows=49.00 loops=1)
+  Sort Key: d.city_id, (rank() OVER w1)
+  Presorted Key: d.city_id
+  Full-sort Groups: 2  Sort Method: quicksort  Average Memory: 26kB  Peak Memory: 26kB
+  Buffers: shared hit=5948 read=3567
+  ->  WindowAgg  (cost=12961.53..13021.51 rows=3000 width=36) (actual time=15.769..15.888 rows=49.00 loops=1)
+        Window: w1 AS (PARTITION BY d.city_id ORDER BY (count(*)) ROWS UNBOUNDED PRECEDING)
+        Run Condition: (rank() OVER w1 <= 3)
+        Storage: Memory  Maximum Storage: 17kB
+        Buffers: shared hit=5945 read=3567
+        ->  Sort  (cost=12961.51..12969.01 rows=3000 width=28) (actual time=15.761..15.810 rows=3000.00 loops=1)
+              Sort Key: d.city_id, (count(*)) DESC
+              Sort Method: quicksort  Memory: 237kB
+              Buffers: shared hit=5945 read=3567
+              ->  GroupAggregate  (cost=0.71..12788.24 rows=3000 width=28) (actual time=0.037..15.424 rows=3000.00 loops=1)
+                    Group Key: d.driver_id
+                    Buffers: shared hit=5945 read=3567
+                    ->  Merge Join  (cost=0.71..12627.23 rows=26202 width=20) (actual time=0.028..14.407 rows=27939.00 loops=1)
+                          Merge Cond: (d.driver_id = t.driver_id)
+                          Buffers: shared hit=5945 read=3567
+                          ->  Index Scan using drivers_pkey on drivers d  (cost=0.28..153.28 rows=3000 width=20) (actual time=0.008..0.636 rows=3000.00 loops=1)
+                                Index Searches: 1
+                                Buffers: shared hit=7 read=46
+                          ->  Index Only Scan using idx_trips_driver_status_date on trips t  (cost=0.43..12786.55 rows=26202 width=4) (actual time=0.017..12.410 rows=27939.00 loops=1)
+                                Index Cond: ((status = 'COMPLETED'::text) AND (requested_at >= '2026-05-01 00:00:00+05:30'::timestamp with time zone) AND (requested_at < '2026-06-01 00:00:00+05:30'::timestamp with time zone))
+                                Heap Fetches: 0
+                                Index Searches: 3003
+                                Buffers: shared hit=5938 read=3521
+Planning:
+  Buffers: shared hit=316
+Planning Time: 0.649 ms
+Execution Time: 15.938 ms
+=== R19 run 2 ===
+Incremental Sort  (cost=12962.12..13121.61 rows=3000 width=36) (actual time=9.988..10.005 rows=49.00 loops=1)
+  Sort Key: d.city_id, (rank() OVER w1)
+  Presorted Key: d.city_id
+  Full-sort Groups: 2  Sort Method: quicksort  Average Memory: 26kB  Peak Memory: 26kB
+  Buffers: shared hit=9515
+  ->  WindowAgg  (cost=12961.53..13021.51 rows=3000 width=36) (actual time=9.854..9.994 rows=49.00 loops=1)
+        Window: w1 AS (PARTITION BY d.city_id ORDER BY (count(*)) ROWS UNBOUNDED PRECEDING)
+        Run Condition: (rank() OVER w1 <= 3)
+        Storage: Memory  Maximum Storage: 17kB
+        Buffers: shared hit=9512
+        ->  Sort  (cost=12961.51..12969.01 rows=3000 width=28) (actual time=9.848..9.910 rows=3000.00 loops=1)
+              Sort Key: d.city_id, (count(*)) DESC
+              Sort Method: quicksort  Memory: 237kB
+              Buffers: shared hit=9512
+              ->  GroupAggregate  (cost=0.71..12788.24 rows=3000 width=28) (actual time=0.024..9.538 rows=3000.00 loops=1)
+                    Group Key: d.driver_id
+                    Buffers: shared hit=9512
+                    ->  Merge Join  (cost=0.71..12627.23 rows=26202 width=20) (actual time=0.017..8.621 rows=27939.00 loops=1)
+                          Merge Cond: (d.driver_id = t.driver_id)
+                          Buffers: shared hit=9512
+                          ->  Index Scan using drivers_pkey on drivers d  (cost=0.28..153.28 rows=3000 width=20) (actual time=0.004..0.184 rows=3000.00 loops=1)
+                                Index Searches: 1
+                                Buffers: shared hit=53
+                          ->  Index Only Scan using idx_trips_driver_status_date on trips t  (cost=0.43..12786.55 rows=26202 width=4) (actual time=0.011..7.163 rows=27939.00 loops=1)
+                                Index Cond: ((status = 'COMPLETED'::text) AND (requested_at >= '2026-05-01 00:00:00+05:30'::timestamp with time zone) AND (requested_at < '2026-06-01 00:00:00+05:30'::timestamp with time zone))
+                                Heap Fetches: 0
+                                Index Searches: 3003
+                                Buffers: shared hit=9459
+Planning:
+  Buffers: shared hit=316
+Planning Time: 0.540 ms
+Execution Time: 10.038 ms
+=== R19 run 3 ===
+Incremental Sort  (cost=12962.12..13121.61 rows=3000 width=36) (actual time=10.252..10.269 rows=49.00 loops=1)
+  Sort Key: d.city_id, (rank() OVER w1)
+  Presorted Key: d.city_id
+  Full-sort Groups: 2  Sort Method: quicksort  Average Memory: 26kB  Peak Memory: 26kB
+  Buffers: shared hit=9515
+  ->  WindowAgg  (cost=12961.53..13021.51 rows=3000 width=36) (actual time=10.124..10.257 rows=49.00 loops=1)
+        Window: w1 AS (PARTITION BY d.city_id ORDER BY (count(*)) ROWS UNBOUNDED PRECEDING)
+        Run Condition: (rank() OVER w1 <= 3)
+        Storage: Memory  Maximum Storage: 17kB
+        Buffers: shared hit=9512
+        ->  Sort  (cost=12961.51..12969.01 rows=3000 width=28) (actual time=10.118..10.173 rows=3000.00 loops=1)
+              Sort Key: d.city_id, (count(*)) DESC
+              Sort Method: quicksort  Memory: 237kB
+              Buffers: shared hit=9512
+              ->  GroupAggregate  (cost=0.71..12788.24 rows=3000 width=28) (actual time=0.025..9.821 rows=3000.00 loops=1)
+                    Group Key: d.driver_id
+                    Buffers: shared hit=9512
+                    ->  Merge Join  (cost=0.71..12627.23 rows=26202 width=20) (actual time=0.018..8.886 rows=27939.00 loops=1)
+                          Merge Cond: (d.driver_id = t.driver_id)
+                          Buffers: shared hit=9512
+                          ->  Index Scan using drivers_pkey on drivers d  (cost=0.28..153.28 rows=3000 width=20) (actual time=0.004..0.191 rows=3000.00 loops=1)
+                                Index Searches: 1
+                                Buffers: shared hit=53
+                          ->  Index Only Scan using idx_trips_driver_status_date on trips t  (cost=0.43..12786.55 rows=26202 width=4) (actual time=0.012..7.375 rows=27939.00 loops=1)
+                                Index Cond: ((status = 'COMPLETED'::text) AND (requested_at >= '2026-05-01 00:00:00+05:30'::timestamp with time zone) AND (requested_at < '2026-06-01 00:00:00+05:30'::timestamp with time zone))
+                                Heap Fetches: 0
+                                Index Searches: 3003
+                                Buffers: shared hit=9459
+Planning:
+  Buffers: shared hit=316
+Planning Time: 0.533 ms
+Execution Time: 10.303 ms

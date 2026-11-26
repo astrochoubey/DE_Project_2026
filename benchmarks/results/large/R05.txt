@@ -1,0 +1,42 @@
+=== R05 run 1 ===
+Limit  (cost=4031.41..4031.54 rows=50 width=31) (actual time=3.680..3.685 rows=50.00 loops=1)
+  Buffers: shared hit=14917 read=293 dirtied=51
+  ->  Sort  (cost=4031.41..4034.66 rows=1300 width=31) (actual time=3.680..3.680 rows=50.00 loops=1)
+        Sort Key: requested_at
+        Sort Method: top-N heapsort  Memory: 28kB
+        Buffers: shared hit=14917 read=293 dirtied=51
+        ->  Index Scan using idx_trips_status_active on trips  (cost=0.28..3988.23 rows=1300 width=31) (actual time=0.028..3.570 rows=1500.00 loops=1)
+              Index Searches: 1
+              Buffers: shared hit=14914 read=293 dirtied=51
+Planning:
+  Buffers: shared hit=261
+Planning Time: 0.433 ms
+Execution Time: 3.696 ms
+=== R05 run 2 ===
+Limit  (cost=4031.41..4031.54 rows=50 width=31) (actual time=0.429..0.433 rows=50.00 loops=1)
+  Buffers: shared hit=159
+  ->  Sort  (cost=4031.41..4034.66 rows=1300 width=31) (actual time=0.429..0.430 rows=50.00 loops=1)
+        Sort Key: requested_at
+        Sort Method: top-N heapsort  Memory: 28kB
+        Buffers: shared hit=159
+        ->  Index Scan using idx_trips_status_active on trips  (cost=0.28..3988.23 rows=1300 width=31) (actual time=0.008..0.324 rows=1500.00 loops=1)
+              Index Searches: 1
+              Buffers: shared hit=156
+Planning:
+  Buffers: shared hit=261
+Planning Time: 0.401 ms
+Execution Time: 0.444 ms
+=== R05 run 3 ===
+Limit  (cost=4031.41..4031.54 rows=50 width=31) (actual time=0.384..0.387 rows=50.00 loops=1)
+  Buffers: shared hit=159
+  ->  Sort  (cost=4031.41..4034.66 rows=1300 width=31) (actual time=0.384..0.385 rows=50.00 loops=1)
+        Sort Key: requested_at
+        Sort Method: top-N heapsort  Memory: 28kB
+        Buffers: shared hit=159
+        ->  Index Scan using idx_trips_status_active on trips  (cost=0.28..3988.23 rows=1300 width=31) (actual time=0.008..0.291 rows=1500.00 loops=1)
+              Index Searches: 1
+              Buffers: shared hit=156
+Planning:
+  Buffers: shared hit=261
+Planning Time: 0.394 ms
+Execution Time: 0.398 ms

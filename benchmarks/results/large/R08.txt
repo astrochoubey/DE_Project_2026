@@ -1,0 +1,66 @@
+=== R08 run 1 ===
+GroupAggregate  (cost=21593.36..22416.98 rows=5822 width=52) (actual time=568.539..603.791 rows=48.00 loops=1)
+  Group Key: (date_trunc('month'::text, paid_at)), method
+  Buffers: shared hit=1116 read=10464 dirtied=8167 written=6398, temp read=853 written=856
+  ->  Gather Merge  (cost=21593.36..22271.43 rows=5822 width=18) (actual time=567.783..590.079 rows=233598.00 loops=1)
+        Workers Planned: 2
+        Workers Launched: 2
+        Buffers: shared hit=1116 read=10464 dirtied=8167 written=6398, temp read=853 written=856
+        ->  Sort  (cost=20593.34..20599.40 rows=2426 width=18) (actual time=566.128..569.877 rows=77866.00 loops=3)
+              Sort Key: (date_trunc('month'::text, paid_at)), method
+              Sort Method: external merge  Disk: 2392kB
+              Buffers: shared hit=1116 read=10464 dirtied=8167 written=6398, temp read=853 written=856
+              Worker 0:  Sort Method: external merge  Disk: 2224kB
+              Worker 1:  Sort Method: external merge  Disk: 2208kB
+              ->  Parallel Seq Scan on payments  (cost=0.00..20456.95 rows=2426 width=18) (actual time=5.553..555.340 rows=77866.00 loops=3)
+                    Filter: (((payment_status)::text = 'SUCCESS'::text) AND (EXTRACT(year FROM paid_at) = '2026'::numeric))
+                    Rows Removed by Filter: 331866
+                    Buffers: shared hit=1024 read=10464 dirtied=8167 written=6398
+Planning:
+  Buffers: shared hit=191 read=3
+Planning Time: 0.375 ms
+Execution Time: 604.262 ms
+=== R08 run 2 ===
+GroupAggregate  (cost=21593.36..22416.98 rows=5822 width=52) (actual time=72.425..104.356 rows=48.00 loops=1)
+  Group Key: (date_trunc('month'::text, paid_at)), method
+  Buffers: shared hit=8362 read=3218 written=282, temp read=853 written=856
+  ->  Gather Merge  (cost=21593.36..22271.43 rows=5822 width=18) (actual time=71.631..91.659 rows=233598.00 loops=1)
+        Workers Planned: 2
+        Workers Launched: 2
+        Buffers: shared hit=8362 read=3218 written=282, temp read=853 written=856
+        ->  Sort  (cost=20593.34..20599.40 rows=2426 width=18) (actual time=69.691..73.173 rows=77866.00 loops=3)
+              Sort Key: (date_trunc('month'::text, paid_at)), method
+              Sort Method: external merge  Disk: 2360kB
+              Buffers: shared hit=8362 read=3218 written=282, temp read=853 written=856
+              Worker 0:  Sort Method: external merge  Disk: 2272kB
+              Worker 1:  Sort Method: external merge  Disk: 2192kB
+              ->  Parallel Seq Scan on payments  (cost=0.00..20456.95 rows=2426 width=18) (actual time=6.228..58.834 rows=77866.00 loops=3)
+                    Filter: (((payment_status)::text = 'SUCCESS'::text) AND (EXTRACT(year FROM paid_at) = '2026'::numeric))
+                    Rows Removed by Filter: 331866
+                    Buffers: shared hit=8270 read=3218 written=282
+Planning:
+  Buffers: shared hit=183 read=3 written=2
+Planning Time: 0.270 ms
+Execution Time: 104.822 ms
+=== R08 run 3 ===
+GroupAggregate  (cost=21593.36..22416.98 rows=5822 width=52) (actual time=61.846..95.480 rows=48.00 loops=1)
+  Group Key: (date_trunc('month'::text, paid_at)), method
+  Buffers: shared hit=8563 read=3017 written=134, temp read=853 written=856
+  ->  Gather Merge  (cost=21593.36..22271.43 rows=5822 width=18) (actual time=61.071..82.078 rows=233598.00 loops=1)
+        Workers Planned: 2
+        Workers Launched: 2
+        Buffers: shared hit=8563 read=3017 written=134, temp read=853 written=856
+        ->  Sort  (cost=20593.34..20599.40 rows=2426 width=18) (actual time=59.151..62.711 rows=77866.00 loops=3)
+              Sort Key: (date_trunc('month'::text, paid_at)), method
+              Sort Method: external merge  Disk: 2408kB
+              Buffers: shared hit=8563 read=3017 written=134, temp read=853 written=856
+              Worker 0:  Sort Method: external merge  Disk: 2184kB
+              Worker 1:  Sort Method: external merge  Disk: 2232kB
+              ->  Parallel Seq Scan on payments  (cost=0.00..20456.95 rows=2426 width=18) (actual time=5.825..48.420 rows=77866.00 loops=3)
+                    Filter: (((payment_status)::text = 'SUCCESS'::text) AND (EXTRACT(year FROM paid_at) = '2026'::numeric))
+                    Rows Removed by Filter: 331866
+                    Buffers: shared hit=8471 read=3017 written=134
+Planning:
+  Buffers: shared hit=186
+Planning Time: 0.320 ms
+Execution Time: 95.962 ms

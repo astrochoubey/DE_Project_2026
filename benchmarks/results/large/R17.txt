@@ -1,0 +1,114 @@
+=== R17 run 1 ===
+Sort  (cost=44212.35..44212.38 rows=10 width=55) (actual time=107.459..108.729 rows=10.00 loops=1)
+  Sort Key: (round(((100.0 * (count(*) FILTER (WHERE ((t.status)::text ~~ 'CANCELLED%'::text)))::numeric) / (count(*))::numeric), 2)) DESC
+  Sort Method: quicksort  Memory: 25kB
+  Buffers: shared hit=14498 read=13898
+  ->  Finalize GroupAggregate  (cost=44208.99..44212.19 rows=10 width=55) (actual time=107.425..108.702 rows=10.00 loops=1)
+        Group Key: c.city_name
+        Buffers: shared hit=14495 read=13898
+        ->  Gather Merge  (cost=44208.99..44211.78 rows=24 width=23) (actual time=107.414..108.688 rows=30.00 loops=1)
+              Workers Planned: 2
+              Workers Launched: 2
+              Buffers: shared hit=14495 read=13898
+              ->  Sort  (cost=43208.96..43208.99 rows=10 width=23) (actual time=105.164..105.165 rows=10.00 loops=3)
+                    Sort Key: c.city_name
+                    Sort Method: quicksort  Memory: 25kB
+                    Buffers: shared hit=14495 read=13898
+                    Worker 0:  Sort Method: quicksort  Memory: 25kB
+                    Worker 1:  Sort Method: quicksort  Memory: 25kB
+                    ->  Partial HashAggregate  (cost=43208.70..43208.80 rows=10 width=23) (actual time=104.181..104.183 rows=10.00 loops=3)
+                          Group Key: c.city_name
+                          Batches: 1  Memory Usage: 32kB
+                          Buffers: shared hit=14479 read=13898
+                          Worker 0:  Batches: 1  Memory Usage: 32kB
+                          Worker 1:  Batches: 1  Memory Usage: 32kB
+                          ->  Hash Join  (cost=1.23..36959.74 rows=624896 width=18) (actual time=0.027..65.305 rows=500000.00 loops=3)
+                                Hash Cond: (t.city_id = c.city_id)
+                                Buffers: shared hit=14479 read=13898
+                                ->  Parallel Seq Scan on trips t  (cost=0.00..34622.96 rows=624896 width=15) (actual time=0.003..16.055 rows=500000.00 loops=3)
+                                      Buffers: shared hit=14476 read=13898
+                                ->  Hash  (cost=1.10..1.10 rows=10 width=11) (actual time=0.020..0.020 rows=10.00 loops=3)
+                                      Buckets: 1024  Batches: 1  Memory Usage: 9kB
+                                      Buffers: shared hit=3
+                                      ->  Seq Scan on cities c  (cost=0.00..1.10 rows=10 width=11) (actual time=0.016..0.016 rows=10.00 loops=3)
+                                            Buffers: shared hit=3
+Planning:
+  Buffers: shared hit=347 read=7
+Planning Time: 0.762 ms
+Execution Time: 108.782 ms
+=== R17 run 2 ===
+Sort  (cost=44212.35..44212.38 rows=10 width=55) (actual time=104.245..105.283 rows=10.00 loops=1)
+  Sort Key: (round(((100.0 * (count(*) FILTER (WHERE ((t.status)::text ~~ 'CANCELLED%'::text)))::numeric) / (count(*))::numeric), 2)) DESC
+  Sort Method: quicksort  Memory: 25kB
+  Buffers: shared hit=14501 read=13895
+  ->  Finalize GroupAggregate  (cost=44208.99..44212.19 rows=10 width=55) (actual time=104.225..105.270 rows=10.00 loops=1)
+        Group Key: c.city_name
+        Buffers: shared hit=14498 read=13895
+        ->  Gather Merge  (cost=44208.99..44211.78 rows=24 width=23) (actual time=104.213..105.255 rows=30.00 loops=1)
+              Workers Planned: 2
+              Workers Launched: 2
+              Buffers: shared hit=14498 read=13895
+              ->  Sort  (cost=43208.96..43208.99 rows=10 width=23) (actual time=102.429..102.430 rows=10.00 loops=3)
+                    Sort Key: c.city_name
+                    Sort Method: quicksort  Memory: 25kB
+                    Buffers: shared hit=14498 read=13895
+                    Worker 0:  Sort Method: quicksort  Memory: 25kB
+                    Worker 1:  Sort Method: quicksort  Memory: 25kB
+                    ->  Partial HashAggregate  (cost=43208.70..43208.80 rows=10 width=23) (actual time=102.411..102.412 rows=10.00 loops=3)
+                          Group Key: c.city_name
+                          Batches: 1  Memory Usage: 32kB
+                          Buffers: shared hit=14482 read=13895
+                          Worker 0:  Batches: 1  Memory Usage: 32kB
+                          Worker 1:  Batches: 1  Memory Usage: 32kB
+                          ->  Hash Join  (cost=1.23..36959.74 rows=624896 width=18) (actual time=0.026..64.240 rows=500000.00 loops=3)
+                                Hash Cond: (t.city_id = c.city_id)
+                                Buffers: shared hit=14482 read=13895
+                                ->  Parallel Seq Scan on trips t  (cost=0.00..34622.96 rows=624896 width=15) (actual time=0.003..15.747 rows=500000.00 loops=3)
+                                      Buffers: shared hit=14479 read=13895
+                                ->  Hash  (cost=1.10..1.10 rows=10 width=11) (actual time=0.020..0.020 rows=10.00 loops=3)
+                                      Buckets: 1024  Batches: 1  Memory Usage: 9kB
+                                      Buffers: shared hit=3
+                                      ->  Seq Scan on cities c  (cost=0.00..1.10 rows=10 width=11) (actual time=0.016..0.016 rows=10.00 loops=3)
+                                            Buffers: shared hit=3
+Planning:
+  Buffers: shared hit=354
+Planning Time: 0.569 ms
+Execution Time: 105.325 ms
+=== R17 run 3 ===
+Sort  (cost=44212.35..44212.38 rows=10 width=55) (actual time=105.886..106.996 rows=10.00 loops=1)
+  Sort Key: (round(((100.0 * (count(*) FILTER (WHERE ((t.status)::text ~~ 'CANCELLED%'::text)))::numeric) / (count(*))::numeric), 2)) DESC
+  Sort Method: quicksort  Memory: 25kB
+  Buffers: shared hit=14501 read=13895
+  ->  Finalize GroupAggregate  (cost=44208.99..44212.19 rows=10 width=55) (actual time=105.870..106.989 rows=10.00 loops=1)
+        Group Key: c.city_name
+        Buffers: shared hit=14498 read=13895
+        ->  Gather Merge  (cost=44208.99..44211.78 rows=24 width=23) (actual time=105.855..106.970 rows=30.00 loops=1)
+              Workers Planned: 2
+              Workers Launched: 2
+              Buffers: shared hit=14498 read=13895
+              ->  Sort  (cost=43208.96..43208.99 rows=10 width=23) (actual time=104.269..104.270 rows=10.00 loops=3)
+                    Sort Key: c.city_name
+                    Sort Method: quicksort  Memory: 25kB
+                    Buffers: shared hit=14498 read=13895
+                    Worker 0:  Sort Method: quicksort  Memory: 25kB
+                    Worker 1:  Sort Method: quicksort  Memory: 25kB
+                    ->  Partial HashAggregate  (cost=43208.70..43208.80 rows=10 width=23) (actual time=104.250..104.251 rows=10.00 loops=3)
+                          Group Key: c.city_name
+                          Batches: 1  Memory Usage: 32kB
+                          Buffers: shared hit=14482 read=13895
+                          Worker 0:  Batches: 1  Memory Usage: 32kB
+                          Worker 1:  Batches: 1  Memory Usage: 32kB
+                          ->  Hash Join  (cost=1.23..36959.74 rows=624896 width=18) (actual time=0.023..65.077 rows=500000.00 loops=3)
+                                Hash Cond: (t.city_id = c.city_id)
+                                Buffers: shared hit=14482 read=13895
+                                ->  Parallel Seq Scan on trips t  (cost=0.00..34622.96 rows=624896 width=15) (actual time=0.003..16.178 rows=500000.00 loops=3)
+                                      Buffers: shared hit=14479 read=13895
+                                ->  Hash  (cost=1.10..1.10 rows=10 width=11) (actual time=0.017..0.017 rows=10.00 loops=3)
+                                      Buckets: 1024  Batches: 1  Memory Usage: 9kB
+                                      Buffers: shared hit=3
+                                      ->  Seq Scan on cities c  (cost=0.00..1.10 rows=10 width=11) (actual time=0.013..0.014 rows=10.00 loops=3)
+                                            Buffers: shared hit=3
+Planning:
+  Buffers: shared hit=354
+Planning Time: 0.494 ms
+Execution Time: 107.037 ms

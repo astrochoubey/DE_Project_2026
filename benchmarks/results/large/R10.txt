@@ -1,0 +1,48 @@
+=== R10 run 1 ===
+Seq Scan on drivers d  (cost=0.00..89601329.50 rows=1354 width=20) (actual time=349.653..349.654 rows=0.00 loops=1)
+  Filter: (((status)::text = 'ACTIVE'::text) AND (NOT (ANY (driver_id = (SubPlan 1).col1))))
+  Rows Removed by Filter: 3000
+  Buffers: shared hit=2 read=580
+  SubPlan 1
+    ->  Materialize  (cost=0.00..56969.74 rows=1105772 width=4) (actual time=0.000..0.058 rows=3137.61 loops=2708)
+          Storage: Memory  Maximum Storage: 1023kB
+          Buffers: shared hit=2 read=543
+          ->  Seq Scan on trips t  (cost=0.00..47120.88 rows=1105772 width=4) (actual time=0.006..1.559 rows=24841.00 loops=1)
+                Filter: (requested_at >= '2026-06-25 00:00:00+05:30'::timestamp with time zone)
+                Buffers: shared hit=2 read=543
+Planning:
+  Buffers: shared hit=236 read=3
+Planning Time: 1.042 ms
+Execution Time: 349.715 ms
+=== R10 run 2 ===
+Seq Scan on drivers d  (cost=0.00..89601329.50 rows=1354 width=20) (actual time=352.313..352.314 rows=0.00 loops=1)
+  Filter: (((status)::text = 'ACTIVE'::text) AND (NOT (ANY (driver_id = (SubPlan 1).col1))))
+  Rows Removed by Filter: 3000
+  Buffers: shared hit=47 read=511
+  SubPlan 1
+    ->  Materialize  (cost=0.00..56969.74 rows=1105772 width=4) (actual time=0.000..0.059 rows=3186.70 loops=2708)
+          Storage: Memory  Maximum Storage: 984kB
+          Buffers: shared hit=10 read=511
+          ->  Seq Scan on trips t  (cost=0.00..47120.88 rows=1105772 width=4) (actual time=0.005..1.344 rows=23586.00 loops=1)
+                Filter: (requested_at >= '2026-06-25 00:00:00+05:30'::timestamp with time zone)
+                Buffers: shared hit=10 read=511
+Planning:
+  Buffers: shared hit=239
+Planning Time: 0.445 ms
+Execution Time: 352.404 ms
+=== R10 run 3 ===
+Seq Scan on drivers d  (cost=0.00..89601329.50 rows=1354 width=20) (actual time=355.961..355.962 rows=0.00 loops=1)
+  Filter: (((status)::text = 'ACTIVE'::text) AND (NOT (ANY (driver_id = (SubPlan 1).col1))))
+  Rows Removed by Filter: 3000
+  Buffers: shared hit=39 read=527
+  SubPlan 1
+    ->  Materialize  (cost=0.00..56969.74 rows=1105772 width=4) (actual time=0.000..0.060 rows=3151.09 loops=2708)
+          Storage: Memory  Maximum Storage: 997kB
+          Buffers: shared hit=2 read=527
+          ->  Seq Scan on trips t  (cost=0.00..47120.88 rows=1105772 width=4) (actual time=0.004..1.354 rows=23998.00 loops=1)
+                Filter: (requested_at >= '2026-06-25 00:00:00+05:30'::timestamp with time zone)
+                Buffers: shared hit=2 read=527
+Planning:
+  Buffers: shared hit=239
+Planning Time: 0.423 ms
+Execution Time: 356.024 ms

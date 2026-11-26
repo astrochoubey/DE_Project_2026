@@ -1,0 +1,102 @@
+=== R07 run 1 ===
+Limit  (cost=13180.99..13181.01 rows=10 width=56) (actual time=16.897..16.898 rows=10.00 loops=1)
+  Buffers: shared hit=12005 read=2522 written=1679
+  ->  Sort  (cost=13180.99..13188.49 rows=3000 width=56) (actual time=16.896..16.897 rows=10.00 loops=1)
+        Sort Key: (sum(t.fare_amount)) DESC
+        Sort Method: top-N heapsort  Memory: 26kB
+        Buffers: shared hit=12005 read=2522 written=1679
+        ->  GroupAggregate  (cost=0.71..13116.16 rows=3000 width=56) (actual time=0.147..16.829 rows=480.00 loops=1)
+              Group Key: d.driver_id
+              Buffers: shared hit=12002 read=2522 written=1679
+              ->  Nested Loop  (cost=0.71..13017.20 rows=8194 width=22) (actual time=0.023..16.141 rows=13022.00 loops=1)
+                    Buffers: shared hit=12002 read=2522 written=1679
+                    ->  Nested Loop  (cost=0.28..199.41 rows=300 width=16) (actual time=0.011..0.863 rows=480.00 loops=1)
+                          Join Filter: (c.city_id = d.city_id)
+                          Rows Removed by Join Filter: 2520
+                          Buffers: shared hit=4 read=50 written=46
+                          ->  Index Scan using drivers_pkey on drivers d  (cost=0.28..153.28 rows=3000 width=20) (actual time=0.005..0.541 rows=3000.00 loops=1)
+                                Index Searches: 1
+                                Buffers: shared hit=3 read=50 written=46
+                          ->  Materialize  (cost=0.00..1.13 rows=1 width=4) (actual time=0.000..0.000 rows=1.00 loops=3000)
+                                Storage: Memory  Maximum Storage: 17kB
+                                Buffers: shared hit=1
+                                ->  Seq Scan on cities c  (cost=0.00..1.12 rows=1 width=4) (actual time=0.002..0.002 rows=1.00 loops=1)
+                                      Filter: ((city_name)::text = 'Mumbai'::text)
+                                      Rows Removed by Filter: 9
+                                      Buffers: shared hit=1
+                    ->  Index Scan using idx_trips_driver_status_date on trips t  (cost=0.43..42.47 rows=26 width=10) (actual time=0.008..0.029 rows=27.13 loops=480)
+                          Index Cond: ((driver_id = d.driver_id) AND ((status)::text = 'COMPLETED'::text) AND (requested_at >= '2026-01-01 00:00:00+05:30'::timestamp with time zone) AND (requested_at < '2026-04-01 00:00:00+05:30'::timestamp with time zone))
+                          Index Searches: 480
+                          Buffers: shared hit=11998 read=2472 written=1633
+Planning:
+  Buffers: shared hit=378 read=10
+Planning Time: 1.470 ms
+Execution Time: 16.929 ms
+=== R07 run 2 ===
+Limit  (cost=13180.99..13181.01 rows=10 width=56) (actual time=7.522..7.524 rows=10.00 loops=1)
+  Buffers: shared hit=14527
+  ->  Sort  (cost=13180.99..13188.49 rows=3000 width=56) (actual time=7.521..7.523 rows=10.00 loops=1)
+        Sort Key: (sum(t.fare_amount)) DESC
+        Sort Method: top-N heapsort  Memory: 26kB
+        Buffers: shared hit=14527
+        ->  GroupAggregate  (cost=0.71..13116.16 rows=3000 width=56) (actual time=0.065..7.465 rows=480.00 loops=1)
+              Group Key: d.driver_id
+              Buffers: shared hit=14524
+              ->  Nested Loop  (cost=0.71..13017.20 rows=8194 width=22) (actual time=0.016..6.881 rows=13022.00 loops=1)
+                    Buffers: shared hit=14524
+                    ->  Nested Loop  (cost=0.28..199.41 rows=300 width=16) (actual time=0.008..0.468 rows=480.00 loops=1)
+                          Join Filter: (c.city_id = d.city_id)
+                          Rows Removed by Join Filter: 2520
+                          Buffers: shared hit=54
+                          ->  Index Scan using drivers_pkey on drivers d  (cost=0.28..153.28 rows=3000 width=20) (actual time=0.003..0.164 rows=3000.00 loops=1)
+                                Index Searches: 1
+                                Buffers: shared hit=53
+                          ->  Materialize  (cost=0.00..1.13 rows=1 width=4) (actual time=0.000..0.000 rows=1.00 loops=3000)
+                                Storage: Memory  Maximum Storage: 17kB
+                                Buffers: shared hit=1
+                                ->  Seq Scan on cities c  (cost=0.00..1.12 rows=1 width=4) (actual time=0.002..0.003 rows=1.00 loops=1)
+                                      Filter: ((city_name)::text = 'Mumbai'::text)
+                                      Rows Removed by Filter: 9
+                                      Buffers: shared hit=1
+                    ->  Index Scan using idx_trips_driver_status_date on trips t  (cost=0.43..42.47 rows=26 width=10) (actual time=0.003..0.011 rows=27.13 loops=480)
+                          Index Cond: ((driver_id = d.driver_id) AND ((status)::text = 'COMPLETED'::text) AND (requested_at >= '2026-01-01 00:00:00+05:30'::timestamp with time zone) AND (requested_at < '2026-04-01 00:00:00+05:30'::timestamp with time zone))
+                          Index Searches: 480
+                          Buffers: shared hit=14470
+Planning:
+  Buffers: shared hit=384
+Planning Time: 0.672 ms
+Execution Time: 7.552 ms
+=== R07 run 3 ===
+Limit  (cost=13180.99..13181.01 rows=10 width=56) (actual time=7.657..7.658 rows=10.00 loops=1)
+  Buffers: shared hit=14527
+  ->  Sort  (cost=13180.99..13188.49 rows=3000 width=56) (actual time=7.656..7.656 rows=10.00 loops=1)
+        Sort Key: (sum(t.fare_amount)) DESC
+        Sort Method: top-N heapsort  Memory: 26kB
+        Buffers: shared hit=14527
+        ->  GroupAggregate  (cost=0.71..13116.16 rows=3000 width=56) (actual time=0.059..7.601 rows=480.00 loops=1)
+              Group Key: d.driver_id
+              Buffers: shared hit=14524
+              ->  Nested Loop  (cost=0.71..13017.20 rows=8194 width=22) (actual time=0.015..6.991 rows=13022.00 loops=1)
+                    Buffers: shared hit=14524
+                    ->  Nested Loop  (cost=0.28..199.41 rows=300 width=16) (actual time=0.008..0.469 rows=480.00 loops=1)
+                          Join Filter: (c.city_id = d.city_id)
+                          Rows Removed by Join Filter: 2520
+                          Buffers: shared hit=54
+                          ->  Index Scan using drivers_pkey on drivers d  (cost=0.28..153.28 rows=3000 width=20) (actual time=0.003..0.165 rows=3000.00 loops=1)
+                                Index Searches: 1
+                                Buffers: shared hit=53
+                          ->  Materialize  (cost=0.00..1.13 rows=1 width=4) (actual time=0.000..0.000 rows=1.00 loops=3000)
+                                Storage: Memory  Maximum Storage: 17kB
+                                Buffers: shared hit=1
+                                ->  Seq Scan on cities c  (cost=0.00..1.12 rows=1 width=4) (actual time=0.002..0.002 rows=1.00 loops=1)
+                                      Filter: ((city_name)::text = 'Mumbai'::text)
+                                      Rows Removed by Filter: 9
+                                      Buffers: shared hit=1
+                    ->  Index Scan using idx_trips_driver_status_date on trips t  (cost=0.43..42.47 rows=26 width=10) (actual time=0.003..0.011 rows=27.13 loops=480)
+                          Index Cond: ((driver_id = d.driver_id) AND ((status)::text = 'COMPLETED'::text) AND (requested_at >= '2026-01-01 00:00:00+05:30'::timestamp with time zone) AND (requested_at < '2026-04-01 00:00:00+05:30'::timestamp with time zone))
+                          Index Searches: 480
+                          Buffers: shared hit=14470
+Planning:
+  Buffers: shared hit=384
+Planning Time: 0.642 ms
+Execution Time: 7.686 ms

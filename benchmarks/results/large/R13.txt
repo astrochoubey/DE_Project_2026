@@ -1,0 +1,45 @@
+=== R13 run 1 ===
+Limit  (cost=758.03..758.16 rows=50 width=27) (actual time=9.538..9.541 rows=50.00 loops=1)
+  Buffers: shared hit=3 read=373
+  ->  Sort  (cost=758.03..758.79 rows=302 width=27) (actual time=9.538..9.539 rows=50.00 loops=1)
+        Sort Key: full_name
+        Sort Method: top-N heapsort  Memory: 30kB
+        Buffers: shared hit=3 read=373
+        ->  Seq Scan on riders  (cost=0.00..748.00 rows=302 width=27) (actual time=0.019..9.365 rows=1500.00 loops=1)
+              Filter: ((full_name)::text ~~* '%sharma%'::text)
+              Rows Removed by Filter: 28500
+              Buffers: shared read=373
+Planning:
+  Buffers: shared hit=112 read=18
+Planning Time: 0.750 ms
+Execution Time: 9.552 ms
+=== R13 run 2 ===
+Limit  (cost=758.03..758.16 rows=50 width=27) (actual time=9.378..9.381 rows=50.00 loops=1)
+  Buffers: shared hit=376
+  ->  Sort  (cost=758.03..758.79 rows=302 width=27) (actual time=9.378..9.379 rows=50.00 loops=1)
+        Sort Key: full_name
+        Sort Method: top-N heapsort  Memory: 30kB
+        Buffers: shared hit=376
+        ->  Seq Scan on riders  (cost=0.00..748.00 rows=302 width=27) (actual time=0.003..9.230 rows=1500.00 loops=1)
+              Filter: ((full_name)::text ~~* '%sharma%'::text)
+              Rows Removed by Filter: 28500
+              Buffers: shared hit=373
+Planning:
+  Buffers: shared hit=130
+Planning Time: 0.317 ms
+Execution Time: 9.390 ms
+=== R13 run 3 ===
+Limit  (cost=758.03..758.16 rows=50 width=27) (actual time=9.336..9.339 rows=50.00 loops=1)
+  Buffers: shared hit=376
+  ->  Sort  (cost=758.03..758.79 rows=302 width=27) (actual time=9.336..9.337 rows=50.00 loops=1)
+        Sort Key: full_name
+        Sort Method: top-N heapsort  Memory: 30kB
+        Buffers: shared hit=376
+        ->  Seq Scan on riders  (cost=0.00..748.00 rows=302 width=27) (actual time=0.003..9.187 rows=1500.00 loops=1)
+              Filter: ((full_name)::text ~~* '%sharma%'::text)
+              Rows Removed by Filter: 28500
+              Buffers: shared hit=373
+Planning:
+  Buffers: shared hit=130
+Planning Time: 0.327 ms
+Execution Time: 9.348 ms

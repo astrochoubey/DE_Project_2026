@@ -1,0 +1,93 @@
+=== R06 run 1 ===
+Sort  (cost=31734.36..31734.39 rows=10 width=15) (actual time=7.650..7.652 rows=10.00 loops=1)
+  Sort Key: (count(*)) DESC
+  Sort Method: quicksort  Memory: 25kB
+  Buffers: shared hit=34 read=849
+  ->  HashAggregate  (cost=31734.10..31734.20 rows=10 width=15) (actual time=7.638..7.640 rows=10.00 loops=1)
+        Group Key: c.city_name
+        Batches: 1  Memory Usage: 32kB
+        Buffers: shared hit=31 read=849
+        ->  Hash Join  (cost=1246.35..31603.56 rows=26108 width=7) (actual time=1.288..5.929 rows=26735.00 loops=1)
+              Hash Cond: (t.city_id = c.city_id)
+              Buffers: shared hit=31 read=849
+              ->  Bitmap Heap Scan on trips t  (cost=1245.13..31504.75 rows=26108 width=4) (actual time=1.278..4.274 rows=26735.00 loops=1)
+                    Recheck Cond: ((requested_at >= '2026-06-01 00:00:00+05:30'::timestamp with time zone) AND (requested_at < '2026-07-01 00:00:00+05:30'::timestamp with time zone))
+                    Filter: ((status)::text = 'COMPLETED'::text)
+                    Rows Removed by Filter: 6231
+                    Heap Blocks: exact=625
+                    Buffers: shared hit=30 read=849
+                    ->  Bitmap Index Scan on idx_trips_city_month_rider  (cost=0.00..1238.60 rows=31794 width=0) (actual time=1.222..1.222 rows=32969.00 loops=1)
+                          Index Cond: ((requested_at >= '2026-06-01 00:00:00+05:30'::timestamp with time zone) AND (requested_at < '2026-07-01 00:00:00+05:30'::timestamp with time zone))
+                          Index Searches: 12
+                          Buffers: shared hit=16 read=238
+              ->  Hash  (cost=1.10..1.10 rows=10 width=11) (actual time=0.006..0.006 rows=10.00 loops=1)
+                    Buckets: 1024  Batches: 1  Memory Usage: 9kB
+                    Buffers: shared hit=1
+                    ->  Seq Scan on cities c  (cost=0.00..1.10 rows=10 width=11) (actual time=0.002..0.003 rows=10.00 loops=1)
+                          Buffers: shared hit=1
+Planning:
+  Buffers: shared hit=360
+Planning Time: 0.628 ms
+Execution Time: 7.686 ms
+=== R06 run 2 ===
+Sort  (cost=31734.36..31734.39 rows=10 width=15) (actual time=7.423..7.424 rows=10.00 loops=1)
+  Sort Key: (count(*)) DESC
+  Sort Method: quicksort  Memory: 25kB
+  Buffers: shared hit=883
+  ->  HashAggregate  (cost=31734.10..31734.20 rows=10 width=15) (actual time=7.411..7.412 rows=10.00 loops=1)
+        Group Key: c.city_name
+        Batches: 1  Memory Usage: 32kB
+        Buffers: shared hit=880
+        ->  Hash Join  (cost=1246.35..31603.56 rows=26108 width=7) (actual time=0.943..5.621 rows=26735.00 loops=1)
+              Hash Cond: (t.city_id = c.city_id)
+              Buffers: shared hit=880
+              ->  Bitmap Heap Scan on trips t  (cost=1245.13..31504.75 rows=26108 width=4) (actual time=0.934..3.997 rows=26735.00 loops=1)
+                    Recheck Cond: ((requested_at >= '2026-06-01 00:00:00+05:30'::timestamp with time zone) AND (requested_at < '2026-07-01 00:00:00+05:30'::timestamp with time zone))
+                    Filter: ((status)::text = 'COMPLETED'::text)
+                    Rows Removed by Filter: 6231
+                    Heap Blocks: exact=625
+                    Buffers: shared hit=879
+                    ->  Bitmap Index Scan on idx_trips_city_month_rider  (cost=0.00..1238.60 rows=31794 width=0) (actual time=0.898..0.898 rows=32969.00 loops=1)
+                          Index Cond: ((requested_at >= '2026-06-01 00:00:00+05:30'::timestamp with time zone) AND (requested_at < '2026-07-01 00:00:00+05:30'::timestamp with time zone))
+                          Index Searches: 12
+                          Buffers: shared hit=254
+              ->  Hash  (cost=1.10..1.10 rows=10 width=11) (actual time=0.005..0.005 rows=10.00 loops=1)
+                    Buckets: 1024  Batches: 1  Memory Usage: 9kB
+                    Buffers: shared hit=1
+                    ->  Seq Scan on cities c  (cost=0.00..1.10 rows=10 width=11) (actual time=0.002..0.002 rows=10.00 loops=1)
+                          Buffers: shared hit=1
+Planning:
+  Buffers: shared hit=360
+Planning Time: 0.514 ms
+Execution Time: 7.457 ms
+=== R06 run 3 ===
+Sort  (cost=31734.36..31734.39 rows=10 width=15) (actual time=6.777..6.778 rows=10.00 loops=1)
+  Sort Key: (count(*)) DESC
+  Sort Method: quicksort  Memory: 25kB
+  Buffers: shared hit=883
+  ->  HashAggregate  (cost=31734.10..31734.20 rows=10 width=15) (actual time=6.765..6.766 rows=10.00 loops=1)
+        Group Key: c.city_name
+        Batches: 1  Memory Usage: 32kB
+        Buffers: shared hit=880
+        ->  Hash Join  (cost=1246.35..31603.56 rows=26108 width=7) (actual time=0.907..5.232 rows=26735.00 loops=1)
+              Hash Cond: (t.city_id = c.city_id)
+              Buffers: shared hit=880
+              ->  Bitmap Heap Scan on trips t  (cost=1245.13..31504.75 rows=26108 width=4) (actual time=0.896..3.746 rows=26735.00 loops=1)
+                    Recheck Cond: ((requested_at >= '2026-06-01 00:00:00+05:30'::timestamp with time zone) AND (requested_at < '2026-07-01 00:00:00+05:30'::timestamp with time zone))
+                    Filter: ((status)::text = 'COMPLETED'::text)
+                    Rows Removed by Filter: 6231
+                    Heap Blocks: exact=625
+                    Buffers: shared hit=879
+                    ->  Bitmap Index Scan on idx_trips_city_month_rider  (cost=0.00..1238.60 rows=31794 width=0) (actual time=0.865..0.865 rows=32969.00 loops=1)
+                          Index Cond: ((requested_at >= '2026-06-01 00:00:00+05:30'::timestamp with time zone) AND (requested_at < '2026-07-01 00:00:00+05:30'::timestamp with time zone))
+                          Index Searches: 12
+                          Buffers: shared hit=254
+              ->  Hash  (cost=1.10..1.10 rows=10 width=11) (actual time=0.006..0.006 rows=10.00 loops=1)
+                    Buckets: 1024  Batches: 1  Memory Usage: 9kB
+                    Buffers: shared hit=1
+                    ->  Seq Scan on cities c  (cost=0.00..1.10 rows=10 width=11) (actual time=0.002..0.003 rows=10.00 loops=1)
+                          Buffers: shared hit=1
+Planning:
+  Buffers: shared hit=360
+Planning Time: 0.474 ms
+Execution Time: 6.808 ms

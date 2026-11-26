@@ -1,0 +1,27 @@
+=== R03 run 1 ===
+Index Scan using idx_riders_email_lower on riders  (cost=0.41..8.43 rows=1 width=20) (actual time=0.401..0.402 rows=1.00 loops=1)
+  Index Cond: (lower((email)::text) = 'karan.verma1042@mail.com'::text)
+  Index Searches: 1
+  Buffers: shared read=4
+Planning:
+  Buffers: shared hit=114 read=4
+Planning Time: 0.817 ms
+Execution Time: 0.421 ms
+=== R03 run 2 ===
+Index Scan using idx_riders_email_lower on riders  (cost=0.41..8.43 rows=1 width=20) (actual time=0.013..0.013 rows=1.00 loops=1)
+  Index Cond: (lower((email)::text) = 'karan.verma1042@mail.com'::text)
+  Index Searches: 1
+  Buffers: shared hit=4
+Planning:
+  Buffers: shared hit=116
+Planning Time: 0.271 ms
+Execution Time: 0.031 ms
+=== R03 run 3 ===
+Index Scan using idx_riders_email_lower on riders  (cost=0.41..8.43 rows=1 width=20) (actual time=0.011..0.011 rows=1.00 loops=1)
+  Index Cond: (lower((email)::text) = 'karan.verma1042@mail.com'::text)
+  Index Searches: 1
+  Buffers: shared hit=4
+Planning:
+  Buffers: shared hit=116
+Planning Time: 0.277 ms
+Execution Time: 0.031 ms

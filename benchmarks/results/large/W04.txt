@@ -1,0 +1,33 @@
+=== W04 run 1 ===
+Insert on trips  (cost=0.00..150.00 rows=0 width=0) (actual time=52.034..52.034 rows=0.00 loops=1)
+  Buffers: shared hit=71386 read=9556 dirtied=9623 written=339
+  ->  Function Scan on generate_series g  (cost=0.00..150.00 rows=5000 width=284) (actual time=0.110..0.839 rows=5000.00 loops=1)
+Planning Time: 0.054 ms
+Trigger for constraint trips_rider_id_fkey: time=13.086 calls=5000
+Trigger for constraint trips_driver_id_fkey: time=1.095 calls=5000
+Trigger for constraint trips_vehicle_id_fkey: time=0.989 calls=5000
+Trigger for constraint trips_city_id_fkey: time=8.907 calls=5000
+Trigger for constraint trips_promo_code_fkey: time=1.150 calls=5000
+Execution Time: 77.866 ms
+=== W04 run 2 ===
+Insert on trips  (cost=0.00..150.00 rows=0 width=0) (actual time=41.048..41.049 rows=0.00 loops=1)
+  Buffers: shared hit=91697 read=1477 dirtied=1479 written=832
+  ->  Function Scan on generate_series g  (cost=0.00..150.00 rows=5000 width=284) (actual time=0.112..0.800 rows=5000.00 loops=1)
+Planning Time: 0.056 ms
+Trigger for constraint trips_rider_id_fkey: time=10.175 calls=5000
+Trigger for constraint trips_driver_id_fkey: time=1.020 calls=5000
+Trigger for constraint trips_vehicle_id_fkey: time=0.984 calls=5000
+Trigger for constraint trips_city_id_fkey: time=8.158 calls=5000
+Trigger for constraint trips_promo_code_fkey: time=1.095 calls=5000
+Execution Time: 63.093 ms
+=== W04 run 3 ===
+Insert on trips  (cost=0.00..150.00 rows=0 width=0) (actual time=46.882..46.883 rows=0.00 loops=1)
+  Buffers: shared hit=93118 read=79 dirtied=123 written=24
+  ->  Function Scan on generate_series g  (cost=0.00..150.00 rows=5000 width=284) (actual time=0.107..0.749 rows=5000.00 loops=1)
+Planning Time: 0.054 ms
+Trigger for constraint trips_rider_id_fkey: time=13.398 calls=5000
+Trigger for constraint trips_driver_id_fkey: time=1.048 calls=5000
+Trigger for constraint trips_vehicle_id_fkey: time=0.961 calls=5000
+Trigger for constraint trips_city_id_fkey: time=8.436 calls=5000
+Trigger for constraint trips_promo_code_fkey: time=1.081 calls=5000
+Execution Time: 72.384 ms

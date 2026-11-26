@@ -1,0 +1,63 @@
+=== R25 run 1 ===
+Limit  (cost=48836.89..48842.72 rows=50 width=56) (actual time=72.876..73.856 rows=50.00 loops=1)
+  Buffers: shared hit=1013 read=27435
+  ->  Gather Merge  (cost=48836.89..96648.13 rows=410515 width=56) (actual time=72.876..73.853 rows=50.00 loops=1)
+        Workers Planned: 2
+        Workers Launched: 2
+        Buffers: shared hit=1013 read=27435
+        ->  Sort  (cost=47836.87..48264.49 rows=171048 width=56) (actual time=71.031..71.032 rows=39.00 loops=3)
+              Sort Key: (round((fare_amount / NULLIF(distance_km, '0'::numeric)), 2)) DESC
+              Sort Method: top-N heapsort  Memory: 31kB
+              Buffers: shared hit=1013 read=27435
+              Worker 0:  Sort Method: top-N heapsort  Memory: 30kB
+              Worker 1:  Sort Method: top-N heapsort  Memory: 31kB
+              ->  Parallel Seq Scan on trips  (cost=0.00..42154.78 rows=171048 width=56) (actual time=0.078..70.514 rows=3140.00 loops=3)
+                    Filter: (((status)::text = 'COMPLETED'::text) AND ((fare_amount / NULLIF(distance_km, '0'::numeric)) > '100'::numeric))
+                    Rows Removed by Filter: 496860
+                    Buffers: shared hit=939 read=27435
+Planning:
+  Buffers: shared hit=218
+Planning Time: 0.344 ms
+Execution Time: 73.876 ms
+=== R25 run 2 ===
+Limit  (cost=48836.89..48842.72 rows=50 width=56) (actual time=71.918..72.862 rows=50.00 loops=1)
+  Buffers: shared hit=1295 read=27153
+  ->  Gather Merge  (cost=48836.89..96648.13 rows=410515 width=56) (actual time=71.918..72.859 rows=50.00 loops=1)
+        Workers Planned: 2
+        Workers Launched: 2
+        Buffers: shared hit=1295 read=27153
+        ->  Sort  (cost=47836.87..48264.49 rows=171048 width=56) (actual time=70.471..70.472 rows=40.67 loops=3)
+              Sort Key: (round((fare_amount / NULLIF(distance_km, '0'::numeric)), 2)) DESC
+              Sort Method: top-N heapsort  Memory: 31kB
+              Buffers: shared hit=1295 read=27153
+              Worker 0:  Sort Method: top-N heapsort  Memory: 30kB
+              Worker 1:  Sort Method: top-N heapsort  Memory: 31kB
+              ->  Parallel Seq Scan on trips  (cost=0.00..42154.78 rows=171048 width=56) (actual time=0.076..69.964 rows=3140.00 loops=3)
+                    Filter: (((status)::text = 'COMPLETED'::text) AND ((fare_amount / NULLIF(distance_km, '0'::numeric)) > '100'::numeric))
+                    Rows Removed by Filter: 496860
+                    Buffers: shared hit=1221 read=27153
+Planning:
+  Buffers: shared hit=218
+Planning Time: 0.330 ms
+Execution Time: 72.883 ms
+=== R25 run 3 ===
+Limit  (cost=48836.89..48842.72 rows=50 width=56) (actual time=73.044..73.951 rows=50.00 loops=1)
+  Buffers: shared hit=1577 read=26871
+  ->  Gather Merge  (cost=48836.89..96648.13 rows=410515 width=56) (actual time=73.043..73.949 rows=50.00 loops=1)
+        Workers Planned: 2
+        Workers Launched: 2
+        Buffers: shared hit=1577 read=26871
+        ->  Sort  (cost=47836.87..48264.49 rows=171048 width=56) (actual time=71.431..71.432 rows=38.67 loops=3)
+              Sort Key: (round((fare_amount / NULLIF(distance_km, '0'::numeric)), 2)) DESC
+              Sort Method: top-N heapsort  Memory: 31kB
+              Buffers: shared hit=1577 read=26871
+              Worker 0:  Sort Method: top-N heapsort  Memory: 30kB
+              Worker 1:  Sort Method: top-N heapsort  Memory: 31kB
+              ->  Parallel Seq Scan on trips  (cost=0.00..42154.78 rows=171048 width=56) (actual time=0.129..70.875 rows=3140.00 loops=3)
+                    Filter: (((status)::text = 'COMPLETED'::text) AND ((fare_amount / NULLIF(distance_km, '0'::numeric)) > '100'::numeric))
+                    Rows Removed by Filter: 496860
+                    Buffers: shared hit=1503 read=26871
+Planning:
+  Buffers: shared hit=218
+Planning Time: 0.341 ms
+Execution Time: 73.970 ms

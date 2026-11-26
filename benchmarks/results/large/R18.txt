@@ -1,0 +1,72 @@
+=== R18 run 1 ===
+Sort  (cost=2337.01..2343.01 rows=2400 width=24) (actual time=10.751..10.803 rows=2400.00 loops=1)
+  Sort Key: ((SubPlan 2)) DESC NULLS LAST
+  Sort Method: quicksort  Memory: 194kB
+  Buffers: shared hit=5137 read=2440
+  ->  Seq Scan on riders r  (cost=0.00..2202.26 rows=2400 width=24) (actual time=0.044..10.485 rows=2400.00 loops=1)
+        Filter: (home_city_id = 6)
+        Rows Removed by Filter: 27600
+        Buffers: shared hit=5134 read=2440
+        SubPlan 2
+          ->  Result  (cost=0.60..0.61 rows=1 width=8) (actual time=0.004..0.004 rows=1.00 loops=2400)
+                Buffers: shared hit=4761 read=2440
+                InitPlan 1
+                  ->  Limit  (cost=0.43..0.60 rows=1 width=8) (actual time=0.004..0.004 rows=1.00 loops=2400)
+                        Buffers: shared hit=4761 read=2440
+                        ->  Index Only Scan using idx_trips_rider_requested_cover on trips t  (cost=0.43..9.36 rows=53 width=8) (actual time=0.004..0.004 rows=1.00 loops=2400)
+                              Index Cond: (rider_id = r.rider_id)
+                              Heap Fetches: 0
+                              Index Searches: 2400
+                              Buffers: shared hit=4761 read=2440
+Planning:
+  Buffers: shared hit=284 read=1
+Planning Time: 0.583 ms
+Execution Time: 10.863 ms
+=== R18 run 2 ===
+Sort  (cost=2337.01..2343.01 rows=2400 width=24) (actual time=7.088..7.136 rows=2400.00 loops=1)
+  Sort Key: ((SubPlan 2)) DESC NULLS LAST
+  Sort Method: quicksort  Memory: 194kB
+  Buffers: shared hit=7577
+  ->  Seq Scan on riders r  (cost=0.00..2202.26 rows=2400 width=24) (actual time=0.030..6.872 rows=2400.00 loops=1)
+        Filter: (home_city_id = 6)
+        Rows Removed by Filter: 27600
+        Buffers: shared hit=7574
+        SubPlan 2
+          ->  Result  (cost=0.60..0.61 rows=1 width=8) (actual time=0.002..0.002 rows=1.00 loops=2400)
+                Buffers: shared hit=7201
+                InitPlan 1
+                  ->  Limit  (cost=0.43..0.60 rows=1 width=8) (actual time=0.002..0.002 rows=1.00 loops=2400)
+                        Buffers: shared hit=7201
+                        ->  Index Only Scan using idx_trips_rider_requested_cover on trips t  (cost=0.43..9.36 rows=53 width=8) (actual time=0.002..0.002 rows=1.00 loops=2400)
+                              Index Cond: (rider_id = r.rider_id)
+                              Heap Fetches: 0
+                              Index Searches: 2400
+                              Buffers: shared hit=7201
+Planning:
+  Buffers: shared hit=285
+Planning Time: 0.464 ms
+Execution Time: 7.191 ms
+=== R18 run 3 ===
+Sort  (cost=2337.01..2343.01 rows=2400 width=24) (actual time=6.847..6.895 rows=2400.00 loops=1)
+  Sort Key: ((SubPlan 2)) DESC NULLS LAST
+  Sort Method: quicksort  Memory: 194kB
+  Buffers: shared hit=7577
+  ->  Seq Scan on riders r  (cost=0.00..2202.26 rows=2400 width=24) (actual time=0.030..6.639 rows=2400.00 loops=1)
+        Filter: (home_city_id = 6)
+        Rows Removed by Filter: 27600
+        Buffers: shared hit=7574
+        SubPlan 2
+          ->  Result  (cost=0.60..0.61 rows=1 width=8) (actual time=0.002..0.002 rows=1.00 loops=2400)
+                Buffers: shared hit=7201
+                InitPlan 1
+                  ->  Limit  (cost=0.43..0.60 rows=1 width=8) (actual time=0.002..0.002 rows=1.00 loops=2400)
+                        Buffers: shared hit=7201
+                        ->  Index Only Scan using idx_trips_rider_requested_cover on trips t  (cost=0.43..9.36 rows=53 width=8) (actual time=0.002..0.002 rows=1.00 loops=2400)
+                              Index Cond: (rider_id = r.rider_id)
+                              Heap Fetches: 0
+                              Index Searches: 2400
+                              Buffers: shared hit=7201
+Planning:
+  Buffers: shared hit=285
+Planning Time: 0.445 ms
+Execution Time: 6.948 ms

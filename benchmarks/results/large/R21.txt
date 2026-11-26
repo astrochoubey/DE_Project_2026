@@ -1,0 +1,69 @@
+=== R21 run 1 ===
+Sort  (cost=54838.36..54838.46 rows=40 width=20) (actual time=95.372..95.375 rows=40.00 loops=1)
+  Sort Key: (count(t.trip_id)) DESC
+  Sort Method: quicksort  Memory: 26kB
+  Buffers: shared hit=9305 read=19073
+  ->  HashAggregate  (cost=54836.90..54837.30 rows=40 width=20) (actual time=95.360..95.363 rows=40.00 loops=1)
+        Group Key: p.promo_code
+        Batches: 1  Memory Usage: 32kB
+        Buffers: shared hit=9302 read=19073
+        ->  Hash Right Join  (cost=1.90..47338.15 rows=1499750 width=20) (actual time=0.039..88.683 rows=99865.00 loops=1)
+              Hash Cond: ((t.promo_code)::text = (p.promo_code)::text)
+              Buffers: shared hit=9302 read=19073
+              ->  Seq Scan on trips t  (cost=0.00..43371.50 rows=1499750 width=16) (actual time=0.027..43.842 rows=1500000.00 loops=1)
+                    Buffers: shared hit=9301 read=19073
+              ->  Hash  (cost=1.40..1.40 rows=40 width=12) (actual time=0.008..0.009 rows=40.00 loops=1)
+                    Buckets: 1024  Batches: 1  Memory Usage: 10kB
+                    Buffers: shared hit=1
+                    ->  Seq Scan on promo_codes p  (cost=0.00..1.40 rows=40 width=12) (actual time=0.002..0.004 rows=40.00 loops=1)
+                          Buffers: shared hit=1
+Planning:
+  Buffers: shared hit=304 read=5
+Planning Time: 0.700 ms
+Execution Time: 95.444 ms
+=== R21 run 2 ===
+Sort  (cost=54838.36..54838.46 rows=40 width=20) (actual time=94.674..94.676 rows=40.00 loops=1)
+  Sort Key: (count(t.trip_id)) DESC
+  Sort Method: quicksort  Memory: 26kB
+  Buffers: shared hit=9399 read=18979
+  ->  HashAggregate  (cost=54836.90..54837.30 rows=40 width=20) (actual time=94.663..94.666 rows=40.00 loops=1)
+        Group Key: p.promo_code
+        Batches: 1  Memory Usage: 32kB
+        Buffers: shared hit=9396 read=18979
+        ->  Hash Right Join  (cost=1.90..47338.15 rows=1499750 width=20) (actual time=0.043..87.914 rows=99865.00 loops=1)
+              Hash Cond: ((t.promo_code)::text = (p.promo_code)::text)
+              Buffers: shared hit=9396 read=18979
+              ->  Seq Scan on trips t  (cost=0.00..43371.50 rows=1499750 width=16) (actual time=0.032..43.097 rows=1500000.00 loops=1)
+                    Buffers: shared hit=9395 read=18979
+              ->  Hash  (cost=1.40..1.40 rows=40 width=12) (actual time=0.007..0.007 rows=40.00 loops=1)
+                    Buckets: 1024  Batches: 1  Memory Usage: 10kB
+                    Buffers: shared hit=1
+                    ->  Seq Scan on promo_codes p  (cost=0.00..1.40 rows=40 width=12) (actual time=0.002..0.003 rows=40.00 loops=1)
+                          Buffers: shared hit=1
+Planning:
+  Buffers: shared hit=309
+Planning Time: 0.425 ms
+Execution Time: 94.707 ms
+=== R21 run 3 ===
+Sort  (cost=54838.36..54838.46 rows=40 width=20) (actual time=97.642..97.644 rows=40.00 loops=1)
+  Sort Key: (count(t.trip_id)) DESC
+  Sort Method: quicksort  Memory: 26kB
+  Buffers: shared hit=9493 read=18885
+  ->  HashAggregate  (cost=54836.90..54837.30 rows=40 width=20) (actual time=97.629..97.632 rows=40.00 loops=1)
+        Group Key: p.promo_code
+        Batches: 1  Memory Usage: 32kB
+        Buffers: shared hit=9490 read=18885
+        ->  Hash Right Join  (cost=1.90..47338.15 rows=1499750 width=20) (actual time=0.055..90.884 rows=99865.00 loops=1)
+              Hash Cond: ((t.promo_code)::text = (p.promo_code)::text)
+              Buffers: shared hit=9490 read=18885
+              ->  Seq Scan on trips t  (cost=0.00..43371.50 rows=1499750 width=16) (actual time=0.043..44.947 rows=1500000.00 loops=1)
+                    Buffers: shared hit=9489 read=18885
+              ->  Hash  (cost=1.40..1.40 rows=40 width=12) (actual time=0.009..0.009 rows=40.00 loops=1)
+                    Buckets: 1024  Batches: 1  Memory Usage: 10kB
+                    Buffers: shared hit=1
+                    ->  Seq Scan on promo_codes p  (cost=0.00..1.40 rows=40 width=12) (actual time=0.003..0.004 rows=40.00 loops=1)
+                          Buffers: shared hit=1
+Planning:
+  Buffers: shared hit=309
+Planning Time: 0.552 ms
+Execution Time: 97.678 ms

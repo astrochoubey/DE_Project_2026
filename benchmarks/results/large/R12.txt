@@ -1,0 +1,78 @@
+=== R12 run 1 ===
+GroupAggregate  (cost=54538.86..58663.17 rows=149975 width=72) (actual time=108.276..136.108 rows=24.00 loops=1)
+  Group Key: (EXTRACT(hour FROM t.requested_at))
+  Buffers: shared hit=5725 read=23963 written=4959, temp read=595 written=598
+  ->  Sort  (cost=54538.86..54913.79 rows=149975 width=37) (actual time=107.166..122.215 rows=240485.00 loops=1)
+        Sort Key: (EXTRACT(hour FROM t.requested_at))
+        Sort Method: external merge  Disk: 4760kB
+        Buffers: shared hit=5725 read=23963 written=4959, temp read=595 written=598
+        ->  Nested Loop  (cost=5418.73..37543.23 rows=149975 width=37) (actual time=16.606..81.538 rows=240485.00 loops=1)
+              Buffers: shared hit=5722 read=23963 written=4959
+              ->  Seq Scan on cities c  (cost=0.00..1.12 rows=1 width=4) (actual time=0.002..0.005 rows=1.00 loops=1)
+                    Filter: ((city_name)::text = 'Delhi'::text)
+                    Rows Removed by Filter: 9
+                    Buffers: shared hit=1
+              ->  Bitmap Heap Scan on trips t  (cost=5418.73..35667.42 rows=149975 width=17) (actual time=16.587..54.926 rows=240485.00 loops=1)
+                    Recheck Cond: (c.city_id = city_id)
+                    Heap Blocks: exact=27982
+                    Buffers: shared hit=5721 read=23963 written=4959
+                    ->  Bitmap Index Scan on idx_trips_city_month_rider  (cost=0.00..5381.24 rows=149975 width=0) (actual time=14.557..14.557 rows=240485.00 loops=1)
+                          Index Cond: (city_id = c.city_id)
+                          Index Searches: 1
+                          Buffers: shared hit=1 read=1701 written=1496
+Planning:
+  Buffers: shared hit=371 read=5
+Planning Time: 0.943 ms
+Execution Time: 136.990 ms
+=== R12 run 2 ===
+GroupAggregate  (cost=54538.86..58663.17 rows=149975 width=72) (actual time=93.524..121.324 rows=24.00 loops=1)
+  Group Key: (EXTRACT(hour FROM t.requested_at))
+  Buffers: shared hit=119 read=29569 written=14, temp read=595 written=598
+  ->  Sort  (cost=54538.86..54913.79 rows=149975 width=37) (actual time=92.418..107.380 rows=240485.00 loops=1)
+        Sort Key: (EXTRACT(hour FROM t.requested_at))
+        Sort Method: external merge  Disk: 4760kB
+        Buffers: shared hit=119 read=29569 written=14, temp read=595 written=598
+        ->  Nested Loop  (cost=5418.73..37543.23 rows=149975 width=37) (actual time=11.431..66.505 rows=240485.00 loops=1)
+              Buffers: shared hit=116 read=29569 written=14
+              ->  Seq Scan on cities c  (cost=0.00..1.12 rows=1 width=4) (actual time=0.003..0.006 rows=1.00 loops=1)
+                    Filter: ((city_name)::text = 'Delhi'::text)
+                    Rows Removed by Filter: 9
+                    Buffers: shared hit=1
+              ->  Bitmap Heap Scan on trips t  (cost=5418.73..35667.42 rows=149975 width=17) (actual time=11.412..38.679 rows=240485.00 loops=1)
+                    Recheck Cond: (c.city_id = city_id)
+                    Heap Blocks: exact=27982
+                    Buffers: shared hit=115 read=29569 written=14
+                    ->  Bitmap Index Scan on idx_trips_city_month_rider  (cost=0.00..5381.24 rows=149975 width=0) (actual time=9.303..9.303 rows=240485.00 loops=1)
+                          Index Cond: (city_id = c.city_id)
+                          Index Searches: 1
+                          Buffers: shared hit=1 read=1701
+Planning:
+  Buffers: shared hit=366 read=10
+Planning Time: 1.060 ms
+Execution Time: 122.354 ms
+=== R12 run 3 ===
+GroupAggregate  (cost=54538.86..58663.17 rows=149975 width=72) (actual time=93.578..121.278 rows=24.00 loops=1)
+  Group Key: (EXTRACT(hour FROM t.requested_at))
+  Buffers: shared hit=4 read=29684, temp read=595 written=598
+  ->  Sort  (cost=54538.86..54913.79 rows=149975 width=37) (actual time=92.436..107.419 rows=240485.00 loops=1)
+        Sort Key: (EXTRACT(hour FROM t.requested_at))
+        Sort Method: external merge  Disk: 4760kB
+        Buffers: shared hit=4 read=29684, temp read=595 written=598
+        ->  Nested Loop  (cost=5418.73..37543.23 rows=149975 width=37) (actual time=10.968..66.404 rows=240485.00 loops=1)
+              Buffers: shared hit=1 read=29684
+              ->  Seq Scan on cities c  (cost=0.00..1.12 rows=1 width=4) (actual time=0.003..0.009 rows=1.00 loops=1)
+                    Filter: ((city_name)::text = 'Delhi'::text)
+                    Rows Removed by Filter: 9
+                    Buffers: shared hit=1
+              ->  Bitmap Heap Scan on trips t  (cost=5418.73..35667.42 rows=149975 width=17) (actual time=10.950..38.675 rows=240485.00 loops=1)
+                    Recheck Cond: (c.city_id = city_id)
+                    Heap Blocks: exact=27982
+                    Buffers: shared read=29684
+                    ->  Bitmap Index Scan on idx_trips_city_month_rider  (cost=0.00..5381.24 rows=149975 width=0) (actual time=9.008..9.008 rows=240485.00 loops=1)
+                          Index Cond: (city_id = c.city_id)
+                          Index Searches: 1
+                          Buffers: shared read=1702
+Planning:
+  Buffers: shared hit=345 read=31
+Planning Time: 1.891 ms
+Execution Time: 122.442 ms
